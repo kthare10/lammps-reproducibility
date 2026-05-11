@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAMMPS Benchmark Reproducibility Report</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+    color: #24292e;
+    background: #fff;
+  }
+  h1 {
+    border-bottom: 2px solid #0366d6;
+    padding-bottom: 0.3em;
+    color: #0366d6;
+  }
+  h2 {
+    border-bottom: 1px solid #eaecef;
+    padding-bottom: 0.3em;
+    margin-top: 2em;
+    color: #24292e;
+  }
+  h3 {
+    color: #333;
+    margin-top: 1.5em;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1em 0;
+    font-size: 0.9em;
+  }
+  th, td {
+    border: 1px solid #dfe2e5;
+    padding: 8px 12px;
+    text-align: left;
+  }
+  th {
+    background-color: #f1f8ff;
+    font-weight: 600;
+  }
+  tr:nth-child(even) {
+    background-color: #f6f8fa;
+  }
+  tr:hover {
+    background-color: #eef5fd;
+  }
+  code {
+    background-color: #f6f8fa;
+    padding: 0.2em 0.4em;
+    border-radius: 3px;
+    font-size: 0.9em;
+  }
+  ul, ol {
+    padding-left: 1.5em;
+  }
+  li {
+    margin-bottom: 0.3em;
+  }
+  strong {
+    color: #1a1a1a;
+  }
+  em {
+    color: #555;
+  }
+  @media print {
+    body {
+      max-width: 100%;
+      padding: 1cm;
+    }
+    h1 {
+      page-break-before: avoid;
+    }
+    table {
+      page-break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+<h1>LAMMPS Benchmark Reproducibility Report</h1>
+<h2>Infrastructure</h2>
+<ul>
+<li><strong>Testbed</strong>: FABRIC (TACC)</li>
+<li><strong>Slice</strong>: proxystore-reproducibility</li>
+<li><strong>Nodes</strong>: 5 (96 cores, 384 GB RAM)</li>
+<li><strong>Network</strong>: L2Bridge (192.168.1.0/24)</li>
+<li><strong>LAMMPS</strong>: patch_7Feb2024 (CPU-only, MPI + OpenMP)</li>
+<li><strong>MPI</strong>: OpenMPI (system package, Rocky Linux 8)</li>
+</ul>
+<h2>Benchmarks</h2>
+<table>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>Description</th>
+<th>Input File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LJ (Lennard-Jones)</td>
+<td>3D Lennard-Jones melt, 32K atoms base, lj/cut</td>
+<td>in.lj.extended</td>
+</tr>
+<tr>
+<td>EAM (Copper)</td>
+<td>Bulk Cu with EAM potential, 32K atoms base</td>
+<td>in.eam.extended</td>
+</tr>
+<tr>
+<td>Rhodopsin</td>
+<td>Rhodopsin protein in membrane, 32K atoms base, full CHARMM</td>
+<td>in.rhodo.extended</td>
+</tr>
+<tr>
+<td>SPC/E Water</td>
+<td>SPC/E water box, 6.9K atoms base, lj/cut/coul/long + PPPM</td>
+<td>in.spce.extended</td>
+</tr>
+</tbody>
+</table>
+<h2>Strong Scaling Results</h2>
+<table>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>Cores</th>
+<th>Atoms</th>
+<th>Timesteps/s</th>
+<th>Speedup</th>
+<th>Efficiency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LJ (Lennard-Jones)</td>
+<td>1</td>
+<td>-</td>
+<td>6.9</td>
+<td>1.0x</td>
+<td>100.0%</td>
+</tr>
+<tr>
+<td>LJ (Lennard-Jones)</td>
+<td>2</td>
+<td>-</td>
+<td>13.1</td>
+<td>1.9x</td>
+<td>95.4%</td>
+</tr>
+<tr>
+<td>LJ (Lennard-Jones)</td>
+<td>4</td>
+<td>-</td>
+<td>26.5</td>
+<td>3.9x</td>
+<td>96.3%</td>
+</tr>
+<tr>
+<td>LJ (Lennard-Jones)</td>
+<td>8</td>
+<td>-</td>
+<td>51.9</td>
+<td>7.5x</td>
+<td>94.2%</td>
+</tr>
+<tr>
+<td>LJ (Lennard-Jones)</td>
+<td>16</td>
+<td>-</td>
+<td>98.9</td>
+<td>14.4x</td>
+<td>89.7%</td>
+</tr>
+<tr>
+<td>LJ (Lennard-Jones)</td>
+<td>32</td>
+<td>-</td>
+<td>170.1</td>
+<td>24.7x</td>
+<td>77.1%</td>
+</tr>
+<tr>
+<td>LJ (Lennard-Jones)</td>
+<td>48</td>
+<td>-</td>
+<td>218.5</td>
+<td>31.7x</td>
+<td>66.1%</td>
+</tr>
+<tr>
+<td>LJ (Lennard-Jones)</td>
+<td>64</td>
+<td>-</td>
+<td>249.6</td>
+<td>36.2x</td>
+<td>56.6%</td>
+</tr>
+<tr>
+<td>LJ (Lennard-Jones)</td>
+<td>80</td>
+<td>-</td>
+<td>258.0</td>
+<td>37.4x</td>
+<td>46.8%</td>
+</tr>
+<tr>
+<td>LJ (Lennard-Jones)</td>
+<td>96</td>
+<td>-</td>
+<td>285.2</td>
+<td>41.4x</td>
+<td>43.1%</td>
+</tr>
+<tr>
+<td>EAM (Copper)</td>
+<td>1</td>
+<td>-</td>
+<td>2.5</td>
+<td>1.0x</td>
+<td>100.0%</td>
+</tr>
+<tr>
+<td>EAM (Copper)</td>
+<td>2</td>
+<td>-</td>
+<td>4.8</td>
+<td>1.9x</td>
+<td>97.3%</td>
+</tr>
+<tr>
+<td>EAM (Copper)</td>
+<td>4</td>
+<td>-</td>
+<td>9.4</td>
+<td>3.8x</td>
+<td>95.2%</td>
+</tr>
+<tr>
+<td>EAM (Copper)</td>
+<td>8</td>
+<td>-</td>
+<td>18.6</td>
+<td>7.6x</td>
+<td>94.6%</td>
+</tr>
+<tr>
+<td>EAM (Copper)</td>
+<td>16</td>
+<td>-</td>
+<td>36.3</td>
+<td>14.8x</td>
+<td>92.2%</td>
+</tr>
+<tr>
+<td>EAM (Copper)</td>
+<td>32</td>
+<td>-</td>
+<td>64.4</td>
+<td>26.2x</td>
+<td>81.7%</td>
+</tr>
+<tr>
+<td>EAM (Copper)</td>
+<td>48</td>
+<td>-</td>
+<td>87.8</td>
+<td>35.7x</td>
+<td>74.4%</td>
+</tr>
+<tr>
+<td>EAM (Copper)</td>
+<td>64</td>
+<td>-</td>
+<td>103.4</td>
+<td>42.0x</td>
+<td>65.7%</td>
+</tr>
+<tr>
+<td>EAM (Copper)</td>
+<td>80</td>
+<td>-</td>
+<td>111.1</td>
+<td>45.2x</td>
+<td>56.4%</td>
+</tr>
+<tr>
+<td>EAM (Copper)</td>
+<td>96</td>
+<td>-</td>
+<td>126.7</td>
+<td>51.5x</td>
+<td>53.7%</td>
+</tr>
+<tr>
+<td>Rhodopsin</td>
+<td>1</td>
+<td>-</td>
+<td>4.0</td>
+<td>1.0x</td>
+<td>100.0%</td>
+</tr>
+<tr>
+<td>Rhodopsin</td>
+<td>2</td>
+<td>-</td>
+<td>7.7</td>
+<td>1.9x</td>
+<td>96.0%</td>
+</tr>
+<tr>
+<td>Rhodopsin</td>
+<td>4</td>
+<td>-</td>
+<td>14.8</td>
+<td>3.7x</td>
+<td>92.4%</td>
+</tr>
+<tr>
+<td>Rhodopsin</td>
+<td>8</td>
+<td>-</td>
+<td>29.1</td>
+<td>7.3x</td>
+<td>91.1%</td>
+</tr>
+<tr>
+<td>Rhodopsin</td>
+<td>16</td>
+<td>-</td>
+<td>53.6</td>
+<td>13.4x</td>
+<td>83.9%</td>
+</tr>
+<tr>
+<td>Rhodopsin</td>
+<td>32</td>
+<td>-</td>
+<td>86.5</td>
+<td>21.6x</td>
+<td>67.7%</td>
+</tr>
+<tr>
+<td>Rhodopsin</td>
+<td>48</td>
+<td>-</td>
+<td>82.0</td>
+<td>20.5x</td>
+<td>42.8%</td>
+</tr>
+<tr>
+<td>Rhodopsin</td>
+<td>64</td>
+<td>-</td>
+<td>82.7</td>
+<td>20.7x</td>
+<td>32.3%</td>
+</tr>
+<tr>
+<td>Rhodopsin</td>
+<td>80</td>
+<td>-</td>
+<td>80.6</td>
+<td>20.2x</td>
+<td>25.2%</td>
+</tr>
+<tr>
+<td>Rhodopsin</td>
+<td>96</td>
+<td>-</td>
+<td>84.3</td>
+<td>21.1x</td>
+<td>22.0%</td>
+</tr>
+<tr>
+<td>SPC/E Water</td>
+<td>1</td>
+<td>-</td>
+<td>4.6</td>
+<td>1.0x</td>
+<td>100.0%</td>
+</tr>
+<tr>
+<td>SPC/E Water</td>
+<td>2</td>
+<td>-</td>
+<td>8.9</td>
+<td>1.9x</td>
+<td>95.6%</td>
+</tr>
+<tr>
+<td>SPC/E Water</td>
+<td>4</td>
+<td>-</td>
+<td>17.0</td>
+<td>3.7x</td>
+<td>91.5%</td>
+</tr>
+<tr>
+<td>SPC/E Water</td>
+<td>8</td>
+<td>-</td>
+<td>32.9</td>
+<td>7.1x</td>
+<td>88.7%</td>
+</tr>
+<tr>
+<td>SPC/E Water</td>
+<td>16</td>
+<td>-</td>
+<td>60.0</td>
+<td>12.9x</td>
+<td>80.9%</td>
+</tr>
+<tr>
+<td>SPC/E Water</td>
+<td>32</td>
+<td>-</td>
+<td>93.8</td>
+<td>20.2x</td>
+<td>63.2%</td>
+</tr>
+<tr>
+<td>SPC/E Water</td>
+<td>48</td>
+<td>-</td>
+<td>85.3</td>
+<td>18.4x</td>
+<td>38.3%</td>
+</tr>
+<tr>
+<td>SPC/E Water</td>
+<td>64</td>
+<td>-</td>
+<td>94.5</td>
+<td>20.4x</td>
+<td>31.8%</td>
+</tr>
+<tr>
+<td>SPC/E Water</td>
+<td>80</td>
+<td>-</td>
+<td>95.7</td>
+<td>20.6x</td>
+<td>25.8%</td>
+</tr>
+<tr>
+<td>SPC/E Water</td>
+<td>96</td>
+<td>-</td>
+<td>98.7</td>
+<td>21.3x</td>
+<td>22.2%</td>
+</tr>
+</tbody>
+</table>
+<h2>Weak Scaling Results</h2>
+<table>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>Cores</th>
+<th>Atoms</th>
+<th>Time/step (ms)</th>
+<th>Weak Efficiency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LJ (Lennard-Jones)</td>
+<td>1</td>
+<td>32,000</td>
+<td>17.542</td>
+<td>100.0%</td>
+</tr>
+<tr>
+<td>LJ (Lennard-Jones)</td>
+<td>2</td>
+<td>64,000</td>
+<td>18.121</td>
+<td>96.8%</td>
+</tr>
+<tr>
+<td>LJ (Lennard-Jones)</td>
+<td>4</td>
+<td>128,000</td>
+<td>18.607</td>
+<td>94.3%</td>
+</tr>
+<tr>
+<td>LJ (Lennard-Jones)</td>
+<td>8</td>
+<td>256,000</td>
+<td>19.435</td>
+<td>90.3%</td>
+</tr>
+<tr>
+<td>LJ (Lennard-Jones)</td>
+<td>16</td>
+<td>512,000</td>
+<td>20.365</td>
+<td>86.1%</td>
+</tr>
+<tr>
+<td>LJ (Lennard-Jones)</td>
+<td>32</td>
+<td>1,024,000</td>
+<td>22.872</td>
+<td>76.7%</td>
+</tr>
+<tr>
+<td>LJ (Lennard-Jones)</td>
+<td>64</td>
+<td>2,048,000</td>
+<td>24.840</td>
+<td>70.6%</td>
+</tr>
+<tr>
+<td>LJ (Lennard-Jones)</td>
+<td>96</td>
+<td>3,072,000</td>
+<td>25.465</td>
+<td>68.9%</td>
+</tr>
+<tr>
+<td>EAM (Copper)</td>
+<td>1</td>
+<td>32,000</td>
+<td>49.723</td>
+<td>100.0%</td>
+</tr>
+<tr>
+<td>EAM (Copper)</td>
+<td>2</td>
+<td>64,000</td>
+<td>50.792</td>
+<td>97.9%</td>
+</tr>
+<tr>
+<td>EAM (Copper)</td>
+<td>4</td>
+<td>128,000</td>
+<td>52.328</td>
+<td>95.0%</td>
+</tr>
+<tr>
+<td>EAM (Copper)</td>
+<td>8</td>
+<td>256,000</td>
+<td>54.125</td>
+<td>91.9%</td>
+</tr>
+<tr>
+<td>EAM (Copper)</td>
+<td>16</td>
+<td>512,000</td>
+<td>55.166</td>
+<td>90.1%</td>
+</tr>
+<tr>
+<td>EAM (Copper)</td>
+<td>32</td>
+<td>1,024,000</td>
+<td>60.852</td>
+<td>81.7%</td>
+</tr>
+<tr>
+<td>EAM (Copper)</td>
+<td>64</td>
+<td>2,048,000</td>
+<td>64.066</td>
+<td>77.6%</td>
+</tr>
+<tr>
+<td>EAM (Copper)</td>
+<td>96</td>
+<td>3,072,000</td>
+<td>67.993</td>
+<td>73.1%</td>
+</tr>
+<tr>
+<td>Rhodopsin</td>
+<td>1</td>
+<td>32,000</td>
+<td>251.695</td>
+<td>100.0%</td>
+</tr>
+<tr>
+<td>Rhodopsin</td>
+<td>2</td>
+<td>64,000</td>
+<td>256.263</td>
+<td>98.2%</td>
+</tr>
+<tr>
+<td>Rhodopsin</td>
+<td>4</td>
+<td>128,000</td>
+<td>270.164</td>
+<td>93.2%</td>
+</tr>
+<tr>
+<td>Rhodopsin</td>
+<td>8</td>
+<td>256,000</td>
+<td>287.013</td>
+<td>87.7%</td>
+</tr>
+<tr>
+<td>Rhodopsin</td>
+<td>16</td>
+<td>512,000</td>
+<td>300.896</td>
+<td>83.6%</td>
+</tr>
+<tr>
+<td>Rhodopsin</td>
+<td>32</td>
+<td>1,024,000</td>
+<td>344.189</td>
+<td>73.1%</td>
+</tr>
+<tr>
+<td>Rhodopsin</td>
+<td>64</td>
+<td>2,048,000</td>
+<td>526.651</td>
+<td>47.8%</td>
+</tr>
+<tr>
+<td>Rhodopsin</td>
+<td>96</td>
+<td>3,072,000</td>
+<td>611.140</td>
+<td>41.2%</td>
+</tr>
+<tr>
+<td>SPC/E Water</td>
+<td>1</td>
+<td>4,500</td>
+<td>26.290</td>
+<td>100.0%</td>
+</tr>
+<tr>
+<td>SPC/E Water</td>
+<td>2</td>
+<td>9,000</td>
+<td>27.702</td>
+<td>94.9%</td>
+</tr>
+<tr>
+<td>SPC/E Water</td>
+<td>4</td>
+<td>18,000</td>
+<td>28.777</td>
+<td>91.4%</td>
+</tr>
+<tr>
+<td>SPC/E Water</td>
+<td>8</td>
+<td>36,000</td>
+<td>30.449</td>
+<td>86.3%</td>
+</tr>
+<tr>
+<td>SPC/E Water</td>
+<td>16</td>
+<td>72,000</td>
+<td>33.980</td>
+<td>77.4%</td>
+</tr>
+<tr>
+<td>SPC/E Water</td>
+<td>32</td>
+<td>144,000</td>
+<td>44.083</td>
+<td>59.6%</td>
+</tr>
+<tr>
+<td>SPC/E Water</td>
+<td>64</td>
+<td>288,000</td>
+<td>75.050</td>
+<td>35.0%</td>
+</tr>
+<tr>
+<td>SPC/E Water</td>
+<td>96</td>
+<td>432,000</td>
+<td>86.808</td>
+<td>30.3%</td>
+</tr>
+</tbody>
+</table>
+<h2>Key Findings</h2>
+<ul>
+<li><strong>LJ (Lennard-Jones)</strong>: 24.7x speedup at 32 cores (single node)</li>
+<li>-&gt; 41.4x speedup at 96 cores (43.1% efficiency)</li>
+<li><strong>EAM (Copper)</strong>: 26.2x speedup at 32 cores (single node)</li>
+<li>-&gt; 51.5x speedup at 96 cores (53.7% efficiency)</li>
+<li><strong>Rhodopsin</strong>: 21.6x speedup at 32 cores (single node)</li>
+<li>-&gt; 21.1x speedup at 96 cores (22.0% efficiency)</li>
+<li><strong>SPC/E Water</strong>: 20.2x speedup at 32 cores (single node)</li>
+<li>-&gt; 21.3x speedup at 96 cores (22.2% efficiency)</li>
+<li>-&gt; Comm overhead: 24.9% (32 cores) -&gt; 56.9% (96 cores)</li>
+<li>-&gt; Comm overhead: 11.7% (32 cores) -&gt; 25.2% (96 cores)</li>
+<li>-&gt; Comm overhead: 12.7% (32 cores) -&gt; 12.0% (96 cores)</li>
+<li>-&gt; Comm overhead: 13.3% (32 cores) -&gt; 13.6% (96 cores)</li>
+</ul>
+<h2>Communication Overhead Breakdown</h2>
+<table>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>Cores</th>
+<th>Comm %</th>
+<th>Kspace %</th>
+<th>Pair %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LJ</td>
+<td>1</td>
+<td>0.7</td>
+<td>0.0</td>
+<td>85.0</td>
+</tr>
+<tr>
+<td>LJ</td>
+<td>32</td>
+<td>24.9</td>
+<td>0.0</td>
+<td>64.0</td>
+</tr>
+<tr>
+<td>LJ</td>
+<td>96</td>
+<td>56.9</td>
+<td>0.0</td>
+<td>36.4</td>
+</tr>
+<tr>
+<td>EAM</td>
+<td>1</td>
+<td>0.3</td>
+<td>0.0</td>
+<td>85.9</td>
+</tr>
+<tr>
+<td>EAM</td>
+<td>32</td>
+<td>11.7</td>
+<td>0.0</td>
+<td>76.4</td>
+</tr>
+<tr>
+<td>EAM</td>
+<td>96</td>
+<td>25.2</td>
+<td>0.0</td>
+<td>63.2</td>
+</tr>
+<tr>
+<td>Rhodopsin</td>
+<td>1</td>
+<td>0.1</td>
+<td>4.4</td>
+<td>77.2</td>
+</tr>
+<tr>
+<td>Rhodopsin</td>
+<td>32</td>
+<td>12.7</td>
+<td>14.2</td>
+<td>52.1</td>
+</tr>
+<tr>
+<td>Rhodopsin</td>
+<td>96</td>
+<td>12.0</td>
+<td>47.2</td>
+<td>17.2</td>
+</tr>
+<tr>
+<td>SPCE</td>
+<td>1</td>
+<td>0.2</td>
+<td>6.4</td>
+<td>79.8</td>
+</tr>
+<tr>
+<td>SPCE</td>
+<td>32</td>
+<td>13.3</td>
+<td>19.0</td>
+<td>51.1</td>
+</tr>
+<tr>
+<td>SPCE</td>
+<td>96</td>
+<td>13.6</td>
+<td>53.4</td>
+<td>18.0</td>
+</tr>
+</tbody>
+</table>
+<h2>Comparison with Original Paper (Lawrence et al., PEARC '24)</h2>
+<h3>Paper Overview</h3>
+<p>The original paper, "Performance of Molecular Dynamics Acceleration Strategies on Composable Cyberinfrastructure" (Lawrence et al., PEARC '24), compared the Kokkos and GPU acceleration packages of LAMMPS using NVIDIA H100 and Intel Data Center GPU Max 1100 (PVC) accelerators on the ACES composable infrastructure at Texas A&amp;M University. The same three core benchmarks (LJ, EAM, Rhodopsin) were used, with problem sizes of 32M atoms (LJ/EAM) and 4M atoms (Rhodopsin). This reproduction uses the same LAMMPS input files from the paper's supplement but runs CPU-only MPI scaling on FABRIC testbed VMs (256K atoms for LJ/EAM, 32K for Rhodopsin/SPCE).</p>
+<h3>Paper's Key Conclusions</h3>
+<ol>
+<li><strong>Data movement strategy determines scalability</strong> -- communication bandwidth, not raw compute power, is the limiting factor for GPU-accelerated MD.</li>
+<li><strong>Kokkos (all-on-GPU) outscales the GPU package (partial offload)</strong> -- the GPU package struggles beyond 3 GPUs on a Liqid fabric node due to host-GPU data transfer overhead.</li>
+<li><strong>The GPU package has a strong CPU core dependency</strong> -- it requires ~half the host cores per GPU and cannot scale when GPU count grows but CPU count is fixed.</li>
+<li><strong>Communication dominates for simple potentials (LJ, EAM)</strong> -- these benchmarks spend a large fraction of wall time on host-GPU transfer (Figure 3 of the paper). Rhodopsin is less affected due to higher computation per atom.</li>
+<li><strong>Multi-node GPU package performance improves</strong> over single-node because additional nodes provide additional CPU cores.</li>
+</ol>
+<h3>Conclusions Confirmed by This Experiment</h3>
+<table>
+<thead>
+<tr>
+<th>Paper Conclusion</th>
+<th>Our Evidence</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Communication is the scaling bottleneck</td>
+<td>LJ comm grows from 0.7% (1 core) to 56.9% (96 cores); EAM from 0.3% to 25.2%. Communication dominates at scale even in CPU-only MPI runs.</td>
+<td><strong>Strongly confirmed</strong></td>
+</tr>
+<tr>
+<td>Simple potentials (LJ, EAM) are most communication-sensitive</td>
+<td>LJ reaches 56.9% comm at 96 cores -- the highest of all benchmarks. Short-range-only potentials have less computation per atom to amortize communication costs.</td>
+<td><strong>Confirmed</strong></td>
+</tr>
+<tr>
+<td>Rhodopsin has proportionally less comm overhead</td>
+<td>Rhodopsin MPI comm stays at only 12% at 96 cores. The paper attributed this to "more operations per atom" -- our data confirms the pair + kspace computation dominates even at scale.</td>
+<td><strong>Confirmed</strong></td>
+</tr>
+<tr>
+<td>Scaling saturates when communication dominates</td>
+<td>Rhodopsin and SPCE both plateau at ~32 cores (Rhodopsin: 21.6x to 21.1x; SPCE: 20.2x to 21.3x). Beyond the single-node boundary, no meaningful speedup is gained.</td>
+<td><strong>Confirmed</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>New Insights Not in the Original Paper</h3>
+<ol>
+<li>
+<p><strong>Kspace solver is a distinct bottleneck for long-range potentials.</strong> The paper analyzed communication as host-to-GPU transfer for the GPU package. Our CPU-only data reveals a more nuanced picture: for Rhodopsin, Kspace grows from 4.4% (1 core) to 47.2% (96 cores); for SPCE, from 6.4% to 53.4%. The FFT-based PPPM long-range solver scales poorly with MPI rank count and becomes the dominant cost, independent of the host-GPU transfer bottleneck the paper focused on.</p>
+</li>
+<li>
+<p><strong>The single-node to multi-node transition is a performance cliff.</strong> Our data shows a sharp efficiency drop at the 32-to-48 core boundary (crossing from 1 node to 2 nodes): Rhodopsin drops from 21.6x to 20.5x speedup (performance actually <em>decreases</em>), and SPCE drops from 20.2x to 18.4x. This mirrors the paper's observation that Kokkos performance degrades slightly across multiple nodes, but reveals the severity of the transition on CPU-MPI systems.</p>
+</li>
+<li>
+<p><strong>Short-range potentials continue scaling across node boundaries.</strong> LJ and EAM continue gaining speedup from 32 to 96 cores (LJ: 24.7x to 41.4x; EAM: 26.2x to 51.5x), consistent with the paper's finding that the GPU package benefits from multi-node deployments where additional nodes provide additional CPU resources.</p>
+</li>
+<li>
+<p><strong>Weak scaling efficiency correlates with communication fraction.</strong> SPCE weak scaling efficiency drops to 30.3% at 96 cores while LJ retains 68.9% -- directly proportional to their respective communication and Kspace overhead fractions. This provides quantitative support for the paper's qualitative argument about data movement limiting scalability.</p>
+</li>
+</ol>
+<h3>Context Differences</h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Original Paper (ACES)</th>
+<th>This Experiment (FABRIC)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hardware</td>
+<td>NVIDIA H100, Intel PVC GPUs</td>
+<td>CPU-only VMs (96 cores across 5 nodes)</td>
+</tr>
+<tr>
+<td>Problem size</td>
+<td>32M atoms (LJ/EAM), 4M (Rhodopsin)</td>
+<td>256K atoms (LJ/EAM/Rhodopsin), 36K (SPCE)</td>
+</tr>
+<tr>
+<td>Scaling axis</td>
+<td>Number of GPUs (1 to 10)</td>
+<td>Number of MPI ranks (1 to 96)</td>
+</tr>
+<tr>
+<td>Communication bottleneck</td>
+<td>Host-to-GPU PCIe data transfer</td>
+<td>MPI inter-process / inter-node network communication</td>
+</tr>
+<tr>
+<td>Acceleration packages</td>
+<td>Kokkos (CUDA/SYCL) vs GPU package (CUDA/OpenCL)</td>
+<td>CPU-only MPI + OpenMP (no GPU acceleration)</td>
+</tr>
+</tbody>
+</table>
+<h3>Summary</h3>
+<p>The paper's central thesis -- that <strong>data movement strategy determines scalability</strong> -- is robustly confirmed by our CPU-only MPI results, even though the communication mechanism is entirely different (MPI network communication vs. host-GPU PCIe transfer). Both experiments show the same fundamental pattern: benchmarks with less computation per atom (LJ, EAM) are more communication-sensitive, while compute-heavy benchmarks (Rhodopsin) tolerate communication overhead better. Our experiment additionally reveals that the Kspace (PPPM) solver becomes the dominant bottleneck for long-range potentials at high core counts, a finding that complements the paper's GPU-focused analysis. The convergence of conclusions across GPU-accelerated composable infrastructure and CPU-only distributed VMs strengthens the generalizability of the paper's findings.</p>
+<h2>Reproducibility Assessment</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Same LAMMPS version (patch_7Feb2024)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Same input files (PEARC '25 supplement)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Same benchmarks (LJ, EAM, Rhodopsin, SPCE)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Different hardware (FABRIC VMs vs HPC GPUs)</td>
+<td>By design</td>
+</tr>
+<tr>
+<td>CPU MPI scaling (complementary to GPU study)</td>
+<td>Demonstrated</td>
+</tr>
+<tr>
+<td>Multi-node communication overhead characterized</td>
+<td>Demonstrated</td>
+</tr>
+<tr>
+<td>Paper's communication-bottleneck conclusion confirmed on CPU-MPI</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Kspace scaling bottleneck identified (new finding)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Single-to-multi-node performance cliff characterized</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

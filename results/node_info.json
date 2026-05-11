@@ -1,0 +1,42 @@
+{
+  "slice_name": "proxystore-reproducibility",
+  "site": "TACC",
+  "experiment": "lammps-benchmarks",
+  "nodes": {
+    "compute-main": {
+      "management_ip": "2605:2800:2011:201:f816:3eff:feb0:53fd",
+      "data_plane_ip": "192.168.1.10",
+      "cores": 32,
+      "ram_gb": 128,
+      "username": "rocky"
+    },
+    "compute-worker-1": {
+      "management_ip": "2605:2800:2011:201:f816:3eff:fe54:c525",
+      "data_plane_ip": "192.168.1.11",
+      "cores": 16,
+      "ram_gb": 64,
+      "username": "rocky"
+    },
+    "compute-worker-2": {
+      "management_ip": "2605:2800:2011:201:f816:3eff:feba:39ea",
+      "data_plane_ip": "192.168.1.12",
+      "cores": 16,
+      "ram_gb": 64,
+      "username": "rocky"
+    },
+    "compute-worker-3": {
+      "management_ip": "2605:2800:2011:201:f816:3eff:fe3b:ee4b",
+      "data_plane_ip": "192.168.1.13",
+      "cores": 16,
+      "ram_gb": 64,
+      "username": "rocky"
+    },
+    "compute-worker-4": {
+      "management_ip": "2605:2800:2011:201:f816:3eff:fe7d:d86f",
+      "data_plane_ip": "192.168.1.14",
+      "cores": 16,
+      "ram_gb": 64,
+      "username": "rocky"
+    }
+  }
+}
